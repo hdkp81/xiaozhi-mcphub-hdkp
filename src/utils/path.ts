@@ -37,7 +37,8 @@ function initializePackageRoot(): void {
           const pkg = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
           if (
             pkg.name === 'xiaozhi-mcphub' ||
-            pkg.name === '@huangjunsen0406/xiaozhi-mcphub'
+            pkg.name === '@huangjunsen0406/xiaozhi-mcphub' ||
+            pkg.name === '@hdkp81/xiaozhi-mcphub-hdkp'
           ) {
             cachedPackageRoot = root;
             return;
