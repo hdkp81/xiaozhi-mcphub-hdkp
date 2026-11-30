@@ -215,7 +215,7 @@ const AboutDialog: React.FC<AboutDialogProps> = ({
                 href={
                   updateInfo?.changelogUrl ||
                   updateInfo?.allChangelogUrl ||
-                  'https://github.com/huangjunsen0406/xiaozhi-mcphub/releases'
+                  'https://github.com/hdkp81/xiaozhi-mcphub-hdkp/releases'
                 }
                 target="_blank"
                 rel="noopener noreferrer"
