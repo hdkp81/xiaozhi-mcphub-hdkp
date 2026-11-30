@@ -315,7 +315,7 @@ const DashboardPage: React.FC = () => {
           </div>
           <a
             className="hub-btn ghost"
-            href="https://github.com/huangjunsen0406/xiaozhi-mcphub#readme"
+            href="https://github.com/hdkp81/xiaozhi-mcphub-hdkp#readme"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'var(--hub-ink-3)' }}

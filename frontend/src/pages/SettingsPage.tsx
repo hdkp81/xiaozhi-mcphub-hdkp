@@ -463,8 +463,8 @@ const SettingsPage: React.FC = () => {
     baseUrl: string;
   }>({
     apiKey: '',
-    referer: 'https://github.com/huangjunsen0406/xiaozhi-mcphub',
-    title: 'MCPHub',
+    referer: 'https://github.com/hdkp81/xiaozhi-mcphub-hdkp',
+    title: 'MCPHub-hdkp',
     baseUrl: 'https://api.mcprouter.to/v1',
   });
 
@@ -615,8 +615,8 @@ const SettingsPage: React.FC = () => {
     if (mcpRouterConfig) {
       setTempMCPRouterConfig({
         apiKey: mcpRouterConfig.apiKey || '',
-        referer: mcpRouterConfig.referer || 'https://github.com/huangjunsen0406/xiaozhi-mcphub',
-        title: mcpRouterConfig.title || 'MCPHub',
+        referer: mcpRouterConfig.referer || 'https://github.com/hdkp81/xiaozhi-mcphub-hdkp',
+        title: mcpRouterConfig.title || 'MCPHub-hdkp',
         baseUrl: mcpRouterConfig.baseUrl || 'https://api.mcprouter.to/v1',
       });
     }
