@@ -329,7 +329,6 @@ const startXiaozhiWhenServersSettle = async (): Promise<void> => {
   const checkInterval = 1000; // 每1秒检查一次
   let waited = 0;
 
-  //console.log('等待所有 MCP 服务器完全初始化...');
   console.log(i18n.t('mcpService.waitingServers'));
   while (waited < maxWaitTime) {
     const allConnected = serverInfos.every(
@@ -342,9 +341,6 @@ const startXiaozhiWhenServersSettle = async (): Promise<void> => {
         (sum, server) => sum + (server.tools?.length || 0),
         0,
       );
-      //console.log(
-        //`所有 MCP 服务器初始化完成！连接的服务器: ${connectedServers.length}, 总工具数: ${totalTools}`,
-      //);
        console.log(
           i18n.t('mcpService.allServersReady', {
           connected: connectedServers.length,
@@ -362,7 +358,6 @@ const startXiaozhiWhenServersSettle = async (): Promise<void> => {
   }
 
   if (waited >= maxWaitTime) {
-    //console.warn('等待 MCP 服务器初始化超时，继续启动小智客户端');
     console.warn(i18n.t('mcpService.waitTimeout'));
   }
 
@@ -627,7 +622,6 @@ const reconnectXiaozhiForToolSync = async (): Promise<void> => {
     if (!xiaozhiEndpointService.isEnabled()) {
       return;
     }
-    //console.log('MCP服务器状态已稳定，重连小智客户端以同步最新工具列表...');
     console.log(i18n.t('mcpService.reconnectStart'));
 
     // 先断开连接
@@ -642,10 +636,8 @@ const reconnectXiaozhiForToolSync = async (): Promise<void> => {
     // 连接建立后再通知工具列表已更新
     await new Promise((resolve) => setTimeout(resolve, 1000));
     await xiaozhiEndpointService.notifyToolsChanged();
-    //console.log('小智客户端已重连并同步最新工具列表');
     console.log(i18n.t('mcpService.reconnectDone'));
   } catch (error) {
-    //console.error('重连小智客户端失败:', error);
     console.error(i18n.t('mcpService.reconnectFailed'), error);
   }
 };
