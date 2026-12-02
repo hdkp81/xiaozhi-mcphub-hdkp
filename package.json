@@ -1,7 +1,7 @@
 {
-  "name": "@hdkp81/xiaozhi-mcphub-hdkp",
-  "version": "1.1.6",
-  "description": "Personal version of xiaozhi-mcphub (forked from huangjunsen0406/xiaozhi-mcphub) - MCPHub integrated with the Xiaozhi AI platform",
+  "name": "@huangjunsen0406/xiaozhi-mcphub",
+  "version": "1.2.4",
+  "description": "MCPHub enhanced with Xiaozhi AI platform integration - \u4e3a\u5c0f\u667aAI\u5e73\u53f0\u4f18\u5316\u7684MCP\u5de5\u5177\u6865\u63a5\u7cfb\u7edf",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hdkp81/xiaozhi-mcphub-hdkp.git"
@@ -41,6 +41,7 @@
     "test:verbose": "jest --verbose",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "release:check-notes": "node scripts/validate-release-notes.js",
+    "scripts:install": "pnpm --dir scripts install",
     "frontend:dev": "cd frontend && vite",
     "frontend:build": "cd frontend && vite build",
     "frontend:preview": "cd frontend && vite preview",
@@ -68,6 +69,10 @@
     "@google/genai": "^1.44.0",
     "@huggingface/tokenizers": "^0.1.3",
     "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/node": "^2.1.0",
+    "@modelcontextprotocol/client": "^2.1.0",
+    "@modelcontextprotocol/server": "^2.3.0",
+    "@modelcontextprotocol/server-legacy": "^2.3.1",
     "@node-oauth/oauth2-server": "^5.2.1",
     "@types/adm-zip": "^0.5.7",
     "@types/bcrypt": "^6.0.0",
@@ -107,12 +112,14 @@
     "typeorm": "^0.3.26",
     "undici": "^7.28.0",
     "uuid": "^14.0.0",
+    "cheerio": "^1.0.0",
     "ws": "^8.21.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
     "@eslint/js": "^9.39.2",
     "@jest/globals": "^30.4.1",
+    "@modelcontextprotocol/sdk-v1": "npm:@modelcontextprotocol/sdk@1.29.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-slot": "^1.2.3",
     "@shadcn/ui": "^0.0.4",
@@ -224,3 +231,4 @@
     ]
   }
 }
+
