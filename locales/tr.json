@@ -108,6 +108,7 @@
     "passwordRequireSpecial": "Şifre en az bir özel karakter içermelidir",
     "passwordStrengthHint": "Şifre en az 8 karakter olmalı ve harf, rakam ve özel karakter içermelidir",
     "currentPasswordIncorrect": "Mevcut şifre yanlış",
+    "firstLoginAdminHint": "İlk kurulum mu? Varsayılan yönetici kullanıcı adı \"admin\"dir. Ortam / docker-compose.yml dosyanızdaki ADMIN_PASSWORD değerini kontrol edin veya sunucu başlangıç günlüklerinde \"Generated admin password\" ifadesini arayın.",
     "user": "Kullanıcı",
     "backToLogin": "Girişe dön",
     "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
@@ -159,6 +160,8 @@
     "passwordTooShort": "Şifre en az 6 karakter olmalıdır"
   },
   "server": {
+    "protocolVersion": "MCP protokol sürümü",
+    "protocolVersionUnknown": "—",
     "addServer": "Sunucu Ekle",
     "add": "Ekle",
     "edit": "Düzenle",
@@ -464,6 +467,19 @@
     "childProcess": "Alt İşlem",
     "main": "Ana",
     "child": "Alt"
+  },
+  "mcpService": {
+    "waitingServers": "Tüm MCP sunucularının başlatılması bekleniyor...",
+    "allServersReady": "Tüm MCP sunucuları başlatıldı! Bağlı sunucular: {{connected}}, toplam araç sayısı: {{tools}}",
+    "waitTimeout": "MCP sunucularının başlatılması zaman aşımına uğradı, Xiaozhi istemcisi başlatılmaya devam ediliyor",
+    "xiaozhiStarted": "Xiaozhi istemci hizmeti başlatıldı",
+    "initialToolsNotified": "Xiaozhi'ye ilk araç listesi bildirildi",
+    "initialToolsNotifyFailed": "Xiaozhi'ye ilk araç listesi bildirilemedi:",
+    "xiaozhiDisabled": "Xiaozhi istemci hizmeti etkin değil",
+    "xiaozhiStartFailed": "Xiaozhi istemci hizmeti başlatılamadı:",
+    "reconnectStart": "MCP sunucu durumu kararlı, en son araç listesini eşitlemek için Xiaozhi istemcisi yeniden bağlanıyor...",
+    "reconnectDone": "Xiaozhi istemcisi yeniden bağlandı ve en son araç listesi eşitlendi",
+    "reconnectFailed": "Xiaozhi istemcisi yeniden bağlanamadı:"
   },
   "groups": {
     "add": "Ekle",

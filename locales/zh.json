@@ -156,9 +156,12 @@
     "verifyFailedTitle": "验证失败",
     "verifyFailedBody": "验证链接无效或已过期。",
     "currentPasswordIncorrect": "当前密码不正确",
+    "firstLoginAdminHint": "首次部署？默认管理员用户名为 \"admin\"，初始密码请查看环境变量 / docker-compose.yml 中的 ADMIN_PASSWORD，或在容器启动日志中搜索 \"Generated admin password\"。",
     "user": "用户"
   },
   "server": {
+    "protocolVersion": "MCP 协议版本",
+    "protocolVersionUnknown": "—",
     "addServer": "添加服务器",
     "add": "添加",
     "edit": "编辑",
@@ -464,6 +467,19 @@
     "childProcess": "子进程",
     "main": "主",
     "child": "子"
+  },
+  "mcpService": {
+    "waitingServers": "等待所有 MCP 服务器完全初始化...",
+    "allServersReady": "所有 MCP 服务器初始化完成！连接的服务器: {{connected}}, 总工具数: {{tools}}",
+    "waitTimeout": "等待 MCP 服务器初始化超时，继续启动小智客户端",
+    "xiaozhiStarted": "小智客户端服务已启动",
+    "initialToolsNotified": "已通知小智初始工具列表",
+    "initialToolsNotifyFailed": "通知小智初始工具列表失败:",
+    "xiaozhiDisabled": "小智客户端服务未启用",
+    "xiaozhiStartFailed": "小智客户端服务启动失败:",
+    "reconnectStart": "MCP服务器状态已稳定，重连小智客户端以同步最新工具列表...",
+    "reconnectDone": "小智客户端已重连并同步最新工具列表",
+    "reconnectFailed": "重连小智客户端失败:"
   },
   "groups": {
     "add": "添加",

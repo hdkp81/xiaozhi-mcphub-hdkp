@@ -108,6 +108,7 @@
     "passwordRequireSpecial": "Le mot de passe doit contenir au moins un caractère spécial",
     "passwordStrengthHint": "Le mot de passe doit contenir au moins 8 caractères et inclure des lettres, des chiffres et des caractères spéciaux",
     "currentPasswordIncorrect": "Le mot de passe actuel est incorrect",
+    "firstLoginAdminHint": "Première installation ? Le nom d'administrateur par défaut est « admin ». Vérifiez ADMIN_PASSWORD dans votre environnement / docker-compose.yml ou recherchez « Generated admin password » dans les logs de démarrage.",
     "user": "Utilisateur",
     "backToLogin": "Retour à la connexion",
     "confirmPasswordPlaceholder": "Saisissez à nouveau le mot de passe",
@@ -159,6 +160,8 @@
     "passwordTooShort": "Le mot de passe doit contenir au moins 6 caractères"
   },
   "server": {
+    "protocolVersion": "Version du protocole MCP",
+    "protocolVersionUnknown": "—",
     "addServer": "Ajouter un serveur",
     "add": "Ajouter",
     "edit": "Modifier",
@@ -464,6 +467,19 @@
     "childProcess": "Processus enfant",
     "main": "Principal",
     "child": "Enfant"
+  },
+  "mcpService": {
+    "waitingServers": "En attente de l'initialisation complète de tous les serveurs MCP...",
+    "allServersReady": "Tous les serveurs MCP sont initialisés ! Serveurs connectés : {{connected}}, nombre total d'outils : {{tools}}",
+    "waitTimeout": "Délai dépassé pour l'initialisation des serveurs MCP, poursuite du démarrage du client Xiaozhi",
+    "xiaozhiStarted": "Le service client Xiaozhi a démarré",
+    "initialToolsNotified": "Xiaozhi a été informé de la liste initiale des outils",
+    "initialToolsNotifyFailed": "Échec de la notification de la liste initiale des outils à Xiaozhi :",
+    "xiaozhiDisabled": "Le service client Xiaozhi n'est pas activé",
+    "xiaozhiStartFailed": "Échec du démarrage du service client Xiaozhi :",
+    "reconnectStart": "L'état des serveurs MCP est stable, reconnexion du client Xiaozhi pour synchroniser la dernière liste d'outils...",
+    "reconnectDone": "Le client Xiaozhi s'est reconnecté et a synchronisé la dernière liste d'outils",
+    "reconnectFailed": "Échec de la reconnexion du client Xiaozhi :"
   },
   "groups": {
     "add": "Ajouter",

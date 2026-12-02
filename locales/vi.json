@@ -156,9 +156,12 @@
     "verifyFailedTitle": "Xác minh thất bại",
     "verifyFailedBody": "Liên kết xác minh không hợp lệ hoặc đã hết hạn.",
     "currentPasswordIncorrect": "Mật khẩu hiện tại không đúng",
+    "firstLoginAdminHint": "Lần đầu triển khai? Tên đăng nhập quản trị mặc định là \"admin\". Kiểm tra ADMIN_PASSWORD trong biến môi trường / docker-compose.yml hoặc tìm \"Generated admin password\" trong nhật ký khởi động máy chủ.",
     "user": "Người dùng"
   },
   "server": {
+    "protocolVersion": "Phiên bản giao thức MCP",
+    "protocolVersionUnknown": "—",
     "addServer": "Thêm Máy chủ",
     "add": "Thêm",
     "edit": "Chỉnh sửa",
@@ -463,6 +466,19 @@
     "childProcess": "Tiến trình con",
     "main": "Chính",
     "child": "Con"
+  },
+    "mcpService": {
+    "waitingServers": "Đang chờ tất cả máy chủ MCP khởi tạo xong...",
+    "allServersReady": "Tất cả máy chủ MCP đã khởi tạo xong! Máy chủ đã kết nối: {{connected}}, tổng số công cụ: {{tools}}",
+    "waitTimeout": "Hết thời gian chờ máy chủ MCP khởi tạo, tiếp tục khởi động client Xiaozhi",
+    "xiaozhiStarted": "Dịch vụ client Xiaozhi đã khởi động",
+    "initialToolsNotified": "Đã thông báo danh sách công cụ ban đầu cho Xiaozhi",
+    "initialToolsNotifyFailed": "Thông báo danh sách công cụ ban đầu cho Xiaozhi thất bại:",
+    "xiaozhiDisabled": "Dịch vụ client Xiaozhi chưa được bật",
+    "xiaozhiStartFailed": "Khởi động dịch vụ client Xiaozhi thất bại:",
+    "reconnectStart": "Trạng thái máy chủ MCP đã ổn định, đang kết nối lại client Xiaozhi để đồng bộ danh sách công cụ mới nhất...",
+    "reconnectDone": "Client Xiaozhi đã kết nối lại và đồng bộ danh sách công cụ mới nhất",
+    "reconnectFailed": "Kết nối lại client Xiaozhi thất bại:"
   },
   "groups": {
     "add": "Thêm",

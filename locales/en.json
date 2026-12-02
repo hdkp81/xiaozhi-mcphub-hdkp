@@ -156,9 +156,12 @@
     "verifyFailedTitle": "Verification failed",
     "verifyFailedBody": "The verification link is invalid or has expired.",
     "currentPasswordIncorrect": "Current password is incorrect",
+    "firstLoginAdminHint": "First-time setup? Default admin username is \"admin\". Check ADMIN_PASSWORD in your environment / docker-compose.yml, or look for \"Generated admin password\" in the server startup logs.",
     "user": "User"
   },
   "server": {
+    "protocolVersion": "MCP protocol version",
+    "protocolVersionUnknown": "—",
     "addServer": "Add Server",
     "add": "Add",
     "edit": "Edit",
@@ -463,6 +466,19 @@
     "childProcess": "Child Process",
     "main": "Main",
     "child": "Child"
+  },
+  "mcpService": {
+    "waitingServers": "Waiting for all MCP servers to finish initializing...",
+    "allServersReady": "All MCP servers initialized! Connected servers: {{connected}}, total tools: {{tools}}",
+    "waitTimeout": "Timed out waiting for MCP servers to initialize, continuing to start the Xiaozhi client",
+    "xiaozhiStarted": "Xiaozhi client service started",
+    "initialToolsNotified": "Xiaozhi notified of the initial tool list",
+    "initialToolsNotifyFailed": "Failed to notify Xiaozhi of the initial tool list:",
+    "xiaozhiDisabled": "Xiaozhi client service is not enabled",
+    "xiaozhiStartFailed": "Failed to start Xiaozhi client service:",
+    "reconnectStart": "MCP server state is stable, reconnecting the Xiaozhi client to sync the latest tool list...",
+    "reconnectDone": "Xiaozhi client reconnected and synced the latest tool list",
+    "reconnectFailed": "Failed to reconnect the Xiaozhi client:"
   },
   "groups": {
     "add": "Add",
