@@ -2,6 +2,13 @@ import fs from 'fs';
 
 const REQUIRED_HEADINGS = ['Summary', '摘要', 'References'];
 
+const REQUIRED_GROUPS = [['Summary', '摘要'], ['References']];
+const REQUIRED_HEADINGS = REQUIRED_GROUPS.flat();
+
+const missing = REQUIRED_GROUPS
+  .filter((group) => !group.some((h) => sections.has(normalizeHeading(h))))
+  .map((group) => group.join(' / '));
+
 const PAIRED_HEADINGS = [
   ['Features', '功能'],
   ['Fixes', '修复'],
