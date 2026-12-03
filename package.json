@@ -41,7 +41,6 @@
     "test:verbose": "jest --verbose",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "release:check-notes": "node scripts/validate-release-notes.js",
-    "scripts:install": "pnpm --dir scripts install",
     "frontend:dev": "cd frontend && vite",
     "frontend:build": "cd frontend && vite build",
     "frontend:preview": "cd frontend && vite preview",
@@ -69,7 +68,6 @@
     "@google/genai": "^1.44.0",
     "@huggingface/tokenizers": "^0.1.3",
     "@modelcontextprotocol/client": "^2.1.0",
-    "@modelcontextprotocol/sdk": "^1.29.0",
     "@modelcontextprotocol/node": "^2.1.0",
     "@modelcontextprotocol/server": "^2.3.0",
     "@modelcontextprotocol/server-legacy": "^2.3.1",
@@ -112,7 +110,6 @@
     "typeorm": "^0.3.26",
     "undici": "^7.28.0",
     "uuid": "^14.0.0",
-    "cheerio": "^1.0.0",
     "ws": "^8.21.0"
   },
   "devDependencies": {
@@ -231,4 +228,3 @@
     ]
   }
 }
-
