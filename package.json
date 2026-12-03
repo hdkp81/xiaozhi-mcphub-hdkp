@@ -115,7 +115,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
     "@eslint/js": "^9.39.2",
-    "@jest/globals": "^30.4.1",
+    "@jest/globals": "^30.5.2",
     "@modelcontextprotocol/sdk-v1": "npm:@modelcontextprotocol/sdk@1.29.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-slot": "^1.2.3",
