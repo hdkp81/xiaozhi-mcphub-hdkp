@@ -463,8 +463,8 @@ const SettingsPage: React.FC = () => {
     baseUrl: string;
   }>({
     apiKey: '',
-    referer: 'https://github.com/hdkp81/xiaozhi-mcphub-hdkp',
-    title: 'MCPHub-hdkp',
+    referer: 'https://github.com/huangjunsen0406/xiaozhi-mcphub',
+    title: 'MCPHub',
     baseUrl: 'https://api.mcprouter.to/v1',
   });
 
@@ -615,8 +615,8 @@ const SettingsPage: React.FC = () => {
     if (mcpRouterConfig) {
       setTempMCPRouterConfig({
         apiKey: mcpRouterConfig.apiKey || '',
-        referer: mcpRouterConfig.referer || 'https://github.com/hdkp81/xiaozhi-mcphub-hdkp',
-        title: mcpRouterConfig.title || 'MCPHub-hdkp',
+        referer: mcpRouterConfig.referer || 'https://github.com/huangjunsen0406/xiaozhi-mcphub',
+        title: mcpRouterConfig.title || 'MCPHub',
         baseUrl: mcpRouterConfig.baseUrl || 'https://api.mcprouter.to/v1',
       });
     }
@@ -1079,7 +1079,11 @@ const SettingsPage: React.FC = () => {
           tempSmartRoutingConfig.azureOpenaiEmbeddingDeployment ||
           smartRoutingConfig.azureOpenaiEmbeddingDeployment;
 
-        if (!currentEndpoint || !currentKey || !currentApiVersion || !currentDeployment) {
+        const hasEffectiveAzureKey =
+          Boolean(currentKey?.trim()) ||
+          (!isAdmin && smartRoutingConfig.hasSystemAzureOpenaiApiKey === true);
+
+        if (!currentEndpoint || !hasEffectiveAzureKey || !currentApiVersion || !currentDeployment) {
           missingFields.push(
             t('settings.azureOpenaiEndpoint') || 'Azure OpenAI Endpoint',
             t('settings.azureOpenaiApiKey') || 'Azure OpenAI API Key',
@@ -1102,7 +1106,10 @@ const SettingsPage: React.FC = () => {
           : smartRoutingConfig.openaiApiEmbeddingModel || ''
         ).trim();
 
-        if (!currentOpenaiApiKey) {
+        const hasEffectiveOpenaiKey =
+          Boolean(currentOpenaiApiKey) ||
+          (!isAdmin && smartRoutingConfig.hasSystemOpenaiApiKey === true);
+        if (!hasEffectiveOpenaiKey) {
           missingFields.push(t('settings.openaiApiKey') || 'OpenAI API Key');
         }
         if (!currentOpenaiApiBaseUrl) {
@@ -1562,11 +1569,14 @@ const SettingsPage: React.FC = () => {
             className="flex justify-between items-center cursor-pointer transition-colors hover:bg-[var(--hub-surface-hover)] rounded-t-[9px] py-3 px-5"
             onClick={() => toggleSection('bearerKeys')}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <Key size={15} className="text-[var(--hub-ink-2)]" />
               <h2 className="font-medium text-[var(--hub-ink)]">
                 {t('settings.bearerKeysSectionTitle') || 'Bearer authentication keys'}
               </h2>
+              <span className="text-xs font-normal text-[var(--hub-ink-3)]">
+                ({t('settings.bearerKeysXiaozhiShortHint')})
+              </span>
             </div>
             <span className="text-[var(--hub-ink-3)]">
               {sectionsVisible.bearerKeys ? '−' : '+'}
@@ -1575,6 +1585,9 @@ const SettingsPage: React.FC = () => {
 
           {sectionsVisible.bearerKeys && (
             <div className="space-y-4 pb-4 px-6 pt-4 border-t border-[var(--hub-line-2)]">
+              <p className="text-xs text-[var(--hub-ink-2)] bg-gray-50 dark:bg-gray-800/70 border border-[var(--hub-line)] rounded-md px-3 py-2">
+                {t('settings.bearerKeysXiaozhiNote')}
+              </p>
               {createdBearerToken && (
                 <div className="p-3 rounded-md border border-amber-300 bg-amber-50 text-sm">
                   <div className="font-medium">
@@ -2218,7 +2231,11 @@ const SettingsPage: React.FC = () => {
                         onChange={(e) =>
                           handleSmartRoutingConfigChange('openaiApiKey', e.target.value)
                         }
-                        placeholder={t('settings.openaiApiKeyPlaceholder')}
+                        placeholder={
+                          !isAdmin && smartRoutingConfig.hasSystemOpenaiApiKey
+                            ? t('settings.usingSystemApiKeyPlaceholder')
+                            : t('settings.openaiApiKeyPlaceholder')
+                        }
                         className="flex-1 mt-1 block w-full py-2 px-3 border rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm border-gray-300"
                         disabled={loading}
                       />
@@ -2309,7 +2326,11 @@ const SettingsPage: React.FC = () => {
                         onChange={(e) =>
                           handleSmartRoutingConfigChange('azureOpenaiApiKey', e.target.value)
                         }
-                        placeholder={t('settings.azureOpenaiApiKeyPlaceholder') || '***'}
+                        placeholder={
+                          !isAdmin && smartRoutingConfig.hasSystemAzureOpenaiApiKey
+                            ? t('settings.usingSystemApiKeyPlaceholder')
+                            : t('settings.azureOpenaiApiKeyPlaceholder') || '***'
+                        }
                         className="flex-1 mt-1 block w-full py-2 px-3 border rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm border-gray-300"
                         disabled={loading}
                       />
@@ -3013,7 +3034,11 @@ const SettingsPage: React.FC = () => {
                     type="password"
                     value={tempMCPRouterConfig.apiKey}
                     onChange={(e) => handleMCPRouterConfigChange('apiKey', e.target.value)}
-                    placeholder={t('settings.mcpRouterApiKeyPlaceholder')}
+                    placeholder={
+                      !isAdmin && mcpRouterConfig.hasSystemApiKey
+                        ? t('settings.usingSystemApiKeyPlaceholder')
+                        : t('settings.mcpRouterApiKeyPlaceholder')
+                    }
                     className="flex-1 mt-1 block w-full py-2 px-3 border rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm border-gray-300 form-input"
                     disabled={loading}
                   />
@@ -3064,11 +3089,14 @@ const SettingsPage: React.FC = () => {
             className="flex justify-between items-center cursor-pointer transition-colors hover:bg-[var(--hub-surface-hover)] py-3 px-5"
             onClick={() => toggleSection('modelscopeConfig')}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <Cloud size={15} className="text-[var(--hub-ink-2)]" />
               <h2 className="font-medium text-[var(--hub-ink)]">
                 {t('settings.modelscopeConfig')}
               </h2>
+              <span className="text-xs font-normal text-[var(--hub-ink-3)]">
+                ({t('settings.modelscopeShortHint')})
+              </span>
             </div>
             <span className="text-[var(--hub-ink-3)]">
               {sectionsVisible.modelscopeConfig ? '−' : '+'}
@@ -3089,7 +3117,11 @@ const SettingsPage: React.FC = () => {
                     type="password"
                     value={tempModelscopeApiKey}
                     onChange={(e) => setTempModelscopeApiKey(e.target.value)}
-                    placeholder={t('settings.modelscopeApiKeyPlaceholder')}
+                    placeholder={
+                      !isAdmin && modelscopeConfig.hasSystemApiKey
+                        ? t('settings.usingSystemApiKeyPlaceholder')
+                        : t('settings.modelscopeApiKeyPlaceholder')
+                    }
                     className="flex-1 mt-1 block w-full py-2 px-3 border rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm border-gray-300 form-input"
                     disabled={loading}
                   />
