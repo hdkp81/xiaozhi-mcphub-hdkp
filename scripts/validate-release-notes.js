@@ -2,7 +2,6 @@ import fs from 'fs';
 
 const REQUIRED_HEADINGS = ['Summary', '摘要', 'References'];
 
-const REQUIRED_GROUPS = [['Summary', '摘要'], ['References']];
 const REQUIRED_HEADINGS = REQUIRED_GROUPS.flat();
 
 const missing = REQUIRED_GROUPS
